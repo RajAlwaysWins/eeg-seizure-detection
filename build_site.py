@@ -89,6 +89,13 @@ def main():
         "tag": tag,
         "title": title,
         "description": escape(c["description"]),
+        "context_heading": escape(c["context_heading"]),
+        "context": "".join(f"<p>{escape(paragraph)}</p>" for paragraph in c["context"]),
+        "related_intro": escape(c["related_intro"]),
+        "related": "".join(
+            f'<li><a href="{escape(url)}">{escape(title)}</a></li>'
+            for title, url in c["related"]
+        ),
         "finding": escape(c["finding"]),
         "limits": escape(c["limits"]),
         "cards": cards,
@@ -135,6 +142,7 @@ button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);co
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}.cards article{padding:1rem;background:var(--panel);border-top:2px solid var(--accent)}h3{margin:0;font-size:1rem}
 .cards p{font-size:.9rem;margin:.4rem 0 0;color:var(--muted)}
 @media(max-width:650px){.hero,.cards{grid-template-columns:1fr}.hero{gap:.8rem}.row{gap:.45rem;grid-template-columns:7rem minmax(0,1fr) 3rem}}
+.study-context p{max-width:70ch;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -142,12 +150,14 @@ button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);co
 <header><small>Biomedical machine learning</small><a href="%%repo%%">View on GitHub ↗</a></header>
 <div class="hero"><div><small>%%tag%%</small><h1>%%title%%</h1><p>%%description%%</p></div>
 <aside aria-label="Study facts">%%facts%%</aside></div>
+<section class="study-context"><h2>%%context_heading%%</h2>%%context%%</section>
 <section><h2>What the models found</h2><p>%%finding%%</p>
 <div class="controls" id="controls" aria-label="Performance measure"></div>
 <div id="chart" class="chart" aria-live="polite"></div>
 <p class="muted">%%chartnote%%</p>
 <noscript><img src="results.png" alt="Model performance comparison" style="max-width:100%"></noscript></section>
 <section><h2>How the study was run</h2><div class="cards">%%cards%%</div><p class="muted">%%limits%%</p></section>
+<section class="study-context"><h2>Related studies</h2><p>%%related_intro%%</p><ul>%%related%%</ul></section>
 <footer><a href="%%repo%%">Code, results, and reproduction steps ↗</a><a href="%%source%%">Data source ↗</a></footer>
 </main>
 <script src="results.js"></script>

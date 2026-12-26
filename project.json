@@ -1,15 +1,67 @@
 {
   "title": "Detecting Seizures from Brain-Wave Recordings",
   "tag": "Scalp EEG signal analysis",
-  "description": "An EEG measures electrical activity in the brain. This study examines whether a model can detect annotated seizures in short EEG segments from people it has never seen during training.",
+  "description": "A seizure can change the electrical patterns recorded by scalp sensors. This study tests whether a model can recognize those changes in EEG recordings from people it has never encountered.",
   "finding": "Gradient boosting detected 14 of 23 annotated seizures and produced 330 false alerts across 11.5 sampled hours. The false alerts show why ranking EEG windows and reliably detecting whole seizure events are different tasks.",
   "limits": "The study uses short, selected excerpts around an annotated seizure and from a seizure-free recording. Its false-alert rate describes those excerpts and cannot be generalized to continuous monitoring.",
-  "methods": [["Sample two excerpts per case","Use four consistent scalp channels and four-second windows. Describe each window using signal amplitude and frequency energy."],["Test on unseen people","Use five grouped folds and keep repeat recordings from the same person together."],["Count events as well as windows","Merge adjacent flagged windows into alerts, then measure whether each alert overlaps an annotated seizure."]],
-  "facts": [["22","people across the five folds"],["23","annotated seizure events in the sampled excerpts"]],
-  "metrics": [["average_precision","Average precision"],["roc_auc","ROC-AUC"]],
+  "methods": [
+    [
+      "Sample two excerpts per case",
+      "Use four consistent scalp channels and four-second windows. Describe each window using signal amplitude and frequency energy."
+    ],
+    [
+      "Test on unseen people",
+      "Use five grouped folds and keep repeat recordings from the same person together."
+    ],
+    [
+      "Count events as well as windows",
+      "Merge adjacent flagged windows into alerts, then measure whether each alert overlaps an annotated seizure."
+    ]
+  ],
+  "facts": [
+    [
+      "22",
+      "people across the five folds"
+    ],
+    [
+      "23",
+      "annotated seizure events in the sampled excerpts"
+    ]
+  ],
+  "metrics": [
+    [
+      "average_precision",
+      "Average precision"
+    ],
+    [
+      "roc_auc",
+      "ROC-AUC"
+    ]
+  ],
   "chartnote": "Bars show the mean over the five held-out folds. Thin lines show the lowest and highest fold scores, rather than confidence intervals.",
   "accent": "#3c508b",
   "source": "https://physionet.org/content/chbmit/1.0.0/",
   "repo": "https://github.com/RajAlwaysWins/eeg-seizure-detection",
-  "site": "https://rajalwayswins.github.io/eeg-seizure-detection/"
+  "site": "https://rajalwayswins.github.io/eeg-seizure-detection/",
+  "context_heading": "From brain-wave patterns to seizure alerts",
+  "context": [
+    "An electroencephalogram (EEG) records how electrical activity changes over time at sensors on the scalp. During a seizure, the rhythm, amplitude, or frequency of that activity can change. Similar-looking changes can occur for other reasons, and EEG patterns vary from person to person. A model therefore has to distinguish seizure-related changes from ordinary variation.",
+    "The research question is whether a model trained on some people can detect seizures in recordings from other people. There are two parts to the test. First, can it score a four-second segment that overlaps a seizure above one that does not? Second, after adjacent flagged segments are joined into alerts, how many seizures are detected, and how many alerts occur outside seizures?",
+    "CHB-MIT provides EEG waveforms and annotations marking when seizures start and end. The study uses selected excerpts from 22 people. The waveforms provide the model inputs, including measures of amplitude and energy in different frequency bands. The annotated times label training segments and provide a reference for scoring alerts on people held out from training. Because the excerpts were selected around seizures and from seizure-free recordings, their false-alert rate applies to the sampled hours rather than continuous monitoring."
+  ],
+  "related_intro": "All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. EEG adds a time dimension: the system must locate an event within a recording and account for false alerts.",
+  "related": [
+    [
+      "Blood–brain barrier prediction",
+      "https://rajalwayswins.github.io/blood-brain-barrier-prediction/"
+    ],
+    [
+      "ECG heart rhythm classification",
+      "https://rajalwayswins.github.io/ecg-heart-rhythm-classification/"
+    ],
+    [
+      "3D CT spleen segmentation",
+      "https://rajalwayswins.github.io/ct-organ-segmentation/"
+    ]
+  ]
 }
