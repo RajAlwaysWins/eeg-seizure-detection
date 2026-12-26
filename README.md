@@ -1,10 +1,10 @@
 # Detecting Seizures from Brain-Wave Recordings
 
-An electroencephalogram (EEG) records how electrical activity changes over time at sensors on the scalp. During a seizure, the rhythm, amplitude, or frequency of that activity can change. Similar-looking changes can occur for other reasons, and EEG patterns vary from person to person. A model therefore has to distinguish seizure-related changes from ordinary variation.
+A scalp electroencephalogram (EEG) records the brain’s electrical activity. Seizures can change the strength or rhythm of that signal, and similar changes can happen between seizures. I wanted to see whether a model could pick up seizure-related changes in recordings from people it hadn’t trained on.
 
-The research question is whether a model trained on some people can detect seizures in recordings from other people. There are two parts to the test. First, can it score a four-second segment that overlaps a seizure above one that does not? Second, after adjacent flagged segments are joined into alerts, how many seizures are detected, and how many alerts occur outside seizures?
+I worked with excerpts from 22 people in the CHB-MIT dataset, which marks when each seizure starts and ends. The models score four-second pieces of EEG using features such as signal strength and how much activity falls in different frequency bands. I joined consecutive flagged pieces into alerts and checked them against the recorded seizure times.
 
-CHB-MIT provides EEG waveforms and annotations marking when seizures start and end. The study uses selected excerpts from 22 people. The waveforms provide the model inputs, including measures of amplitude and energy in different frequency bands. The annotated times label training segments and provide a reference for scoring alerts on people held out from training. Because the excerpts were selected around seizures and from seizure-free recordings, their false-alert rate applies to the sampled hours rather than continuous monitoring.
+I was interested in how many whole seizures the models would catch and how often they’d raise an alarm outside a seizure. I used short clips from around seizures and from seizure-free recordings, so the false-alarm rate describes those sampled hours.
 
 [Interactive project page](https://rajalwayswins.github.io/eeg-seizure-detection/) · [Aggregate results](reports/metrics.json) · [Reproduce the study](#reproduce-the-study)
 
@@ -46,7 +46,7 @@ Dataset citation: [Guttag, CHB-MIT Scalp EEG Database v1.0.0](https://doi.org/10
 
 ## Related studies
 
-All four studies ask whether patterns learned from labeled data carry over to examples withheld from training. The held-out unit and the prediction differ because each study asks a different question. EEG adds a time dimension: the system must locate an event within a recording and account for false alerts.
+An EEG can contain a seizure at a specific point in time, while the ECG project assigns one label to a whole recording. In both projects, I kept the people used for testing separate from the people used for training.
 
 - [Blood–brain barrier prediction](https://rajalwayswins.github.io/blood-brain-barrier-prediction/)
 - [ECG heart rhythm classification](https://rajalwayswins.github.io/ecg-heart-rhythm-classification/)
