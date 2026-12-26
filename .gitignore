@@ -1,0 +1,14 @@
+/data/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.log.*
+logs/
+.DS_Store
+.env
+.env.*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/

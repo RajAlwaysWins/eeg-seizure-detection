@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An EEG measures electrical activity in the brain. This study examines whether a model can detect annotated seizures in short EEG segments from people it has never seen during training.">
+<meta property="og:title" content="Detecting Seizures from Brain-Wave Recordings">
+<meta property="og:description" content="An EEG measures electrical activity in the brain. This study examines whether a model can detect annotated seizures in short EEG segments from people it has never seen during training.">
+<meta property="og:image" content="https://rajalwayswins.github.io/eeg-seizure-detection/results.png">
+<link rel="canonical" href="https://rajalwayswins.github.io/eeg-seizure-detection/">
+<title>Detecting Seizures from Brain-Wave Recordings</title>
+<style>
+:root{--paper:#f4f6f3;--ink:#16312f;--muted:#405753;--line:#c5d1cb;--accent:#3c508b;--panel:#e2ece6}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+main{max-width:1060px;margin:auto;padding:0 clamp(1.15rem,5vw,4rem) 3rem}a{color:var(--accent);text-underline-offset:.24em}
+header,footer{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:1.2rem 0}
+header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);font-size:.9rem}
+small{font-size:.72rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.8fr 1fr;align-items:center;gap:2rem;padding:clamp(2rem,8vw,5.6rem) 0}
+h1,h2{font-family:Georgia,serif;letter-spacing:-.035em;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(2.6rem,6.4vw,5.2rem);max-width:16ch;margin-top:.6rem}h2{font-size:clamp(1.9rem,4.3vw,3rem)}
+.hero p{max-width:52ch;color:var(--muted)}aside{border-top:2px solid var(--accent);background:var(--panel);padding:1rem 1.4rem}
+aside div+div{border-top:1px solid var(--line);padding-top:.9rem;margin-top:.9rem}aside strong{display:block;font:2rem Georgia,serif}
+aside span,.muted{font-size:.9rem;color:var(--muted)}section{border-top:1px solid var(--line);padding:2rem 0}
+.controls{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}button{border:1px solid var(--line);border-radius:24px;background:transparent;padding:.35rem .8rem;color:var(--ink);font:inherit;font-size:.84rem;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.chart{margin-top:1rem}.row{display:grid;grid-template-columns:minmax(7rem,12rem) minmax(0,1fr) 3rem;gap:.7rem;align-items:center;margin:.6rem 0;font-size:.86rem}
+.track{position:relative;height:.64rem;background:var(--panel);border-radius:99px}.bar{height:100%;background:var(--accent);border-radius:99px}
+.range{position:absolute;border-top:2px solid var(--ink);top:-5px;opacity:.7}.row strong{text-align:right;font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.2rem 0}.cards article{padding:1rem;background:var(--panel);border-top:2px solid var(--accent)}h3{margin:0;font-size:1rem}
+.cards p{font-size:.9rem;margin:.4rem 0 0;color:var(--muted)}
+@media(max-width:650px){.hero,.cards{grid-template-columns:1fr}.hero{gap:.8rem}.row{gap:.45rem;grid-template-columns:7rem minmax(0,1fr) 3rem}}
+</style>
+</head>
+<body>
+<main>
+<header><small>Biomedical machine learning</small><a href="https://github.com/RajAlwaysWins/eeg-seizure-detection">View on GitHub ↗</a></header>
+<div class="hero"><div><small>Scalp EEG signal analysis</small><h1>Detecting Seizures from Brain-Wave Recordings</h1><p>An EEG measures electrical activity in the brain. This study examines whether a model can detect annotated seizures in short EEG segments from people it has never seen during training.</p></div>
+<aside aria-label="Study facts"><div><strong>22</strong><span>people across the five folds</span></div><div><strong>23</strong><span>annotated seizure events in the sampled excerpts</span></div></aside></div>
+<section><h2>What the models found</h2><p>Gradient boosting detected 14 of 23 annotated seizures and produced 330 false alerts across 11.5 sampled hours. The false alerts show why ranking EEG windows and reliably detecting whole seizure events are different tasks.</p>
+<div class="controls" id="controls" aria-label="Performance measure"></div>
+<div id="chart" class="chart" aria-live="polite"></div>
+<p class="muted">Bars show the mean over the five held-out folds. Thin lines show the lowest and highest fold scores, rather than confidence intervals.</p>
+<noscript><img src="results.png" alt="Model performance comparison" style="max-width:100%"></noscript></section>
+<section><h2>How the study was run</h2><div class="cards"><article><h3>Sample two excerpts per case</h3><p>Use four consistent scalp channels and four-second windows. Describe each window using signal amplitude and frequency energy.</p></article><article><h3>Test on unseen people</h3><p>Use five grouped folds and keep repeat recordings from the same person together.</p></article><article><h3>Count events as well as windows</h3><p>Merge adjacent flagged windows into alerts, then measure whether each alert overlaps an annotated seizure.</p></article></div><p class="muted">The study uses short, selected excerpts around an annotated seizure and from a seizure-free recording. Its false-alert rate describes those excerpts and cannot be generalized to continuous monitoring.</p></section>
+<footer><a href="https://github.com/RajAlwaysWins/eeg-seizure-detection">Code, results, and reproduction steps ↗</a><a href="https://physionet.org/content/chbmit/1.0.0/">Data source ↗</a></footer>
+</main>
+<script src="results.js"></script>
+<script>
+const {rows, metrics} = window.PROJECT_RESULTS;
+const controls = document.querySelector("#controls");
+const chart = document.querySelector("#chart");
+const buttons = metrics.map(([key, label]) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.addEventListener("click", () => render(key, label));
+  controls.append(button);
+  return button;
+});
+function render(key, label) {
+  buttons.forEach((button, i) => button.setAttribute("aria-pressed", metrics[i][0] === key));
+  chart.replaceChildren(...rows.map(row => {
+    const entry = document.createElement("div");
+    entry.className = "row";
+    const name = document.createElement("span");
+    name.textContent = row.model;
+    const track = document.createElement("div");
+    track.className = "track";
+    const bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.width = (row[key] * 100) + "%";
+    const value = document.createElement("strong");
+    value.textContent = row[key].toFixed(3);
+    value.setAttribute("aria-label", label + " " + value.textContent);
+    track.append(bar);
+    const bounds = row[key + "_range"];
+    if (bounds) {
+      const range = document.createElement("span");
+      range.className = "range";
+      range.style.left = (bounds[0] * 100) + "%";
+      range.style.width = ((bounds[1] - bounds[0]) * 100) + "%";
+      track.append(range);
+      track.title = "Fold range " + bounds.map(x => x.toFixed(3)).join(" to ");
+    }
+    entry.append(name, track, value);
+    return entry;
+  }));
+}
+render(...metrics[0]);
+</script></body></html>
